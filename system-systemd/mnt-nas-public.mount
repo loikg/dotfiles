@@ -1,11 +1,13 @@
 [Unit]
 Description=NAS SMB share
+After=network-online.target
+Wants=network-online.target
 
 [Mount]
 What=//192.168.50.19/Public
 Where=/mnt/nas/public
 Type=cifs
-Options=_netdev,iocharset=utf8,file_mode=0666,dir_mode=0777,credentials=/etc/smb.cred
+Options=_netdev,iocharset=utf8,vers=3.0,credentials=/etc/smb.cred,uid=1000,gid=1005,file_mode=0660,dir_mode=0770
 TimeoutSec=30
 
 [Install]

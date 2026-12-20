@@ -5,15 +5,6 @@ if status is-interactive
     atuin init --disable-up-arrow fish | source
 end
 
-# Run ssh-agent
-if test -z (pgrep ssh-agent)
-    eval (ssh-agent -c)
-    set -Ux SSH_AUTH_SOCK $SSH_AUTH_SOCK
-    set -Ux SSH_AGENT_PID $SSH_AGENT_PID
-    set -Ux SSH_AUTH_SOCK $SSH_AUTH_SOCK
-    eval (ssh-add ~/.ssh/id_github)
-end
-
 # Make neovim my default text editor
 set -gx EDITOR nvim
 
@@ -24,7 +15,12 @@ set -gx MANPAGER 'nvim +Man!'
 set -g fish_key_bindings fish_vi_key_bindings
 
 # Rust
-source "$HOME/.cargo/env.fish"
+# source "$HOME/.cargo/env.fish"
+
+if not contains "$HOME/.cargo/bin" $PATH
+    # Prepending path in case a system-installed rustc needs to be overridden
+    set -x PATH "$HOME/.cargo/bin" $PATH
+end
 
 # Go
 set -gx GOPATH "$HOME/go"
@@ -46,12 +42,17 @@ starship init fish | source
 # setup zoxide
 zoxide init --cmd cd fish | source
 
-if test (uname) = Darwin
-    set -gx XDG_CONFIG_HOME "$HOME/.config"
+switch (uname -s)
+    case Darwin
+        set -gx XDG_CONFIG_HOME "$HOME/.config"
 
-    # Configure 1password ssh agent for macOS
-    set -gx SSH_AUTH_SOCK ~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
+        # Configure 1password ssh agent for macOS
+        set -gx SSH_AUTH_SOCK ~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
+    case Linux
+        set -gx SSH_AUTH_SOCK "$HOME/.1password/agent.sock"
 end
+
+fish_add_path "$HOME/.local/bin"
 
 # mise-en-place
 mise activate fish | source

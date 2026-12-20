@@ -1,0 +1,12 @@
+[Unit]
+Description=NAS SMB share
+
+[Mount]
+What=//192.168.50.19/Public
+Where=/mnt/nas/public
+Type=cifs
+Options=_netdev,iocharset=utf8,file_mode=0666,dir_mode=0777,credentials=/etc/smb.cred
+TimeoutSec=30
+
+[Install]
+WantedBy=multi-user.target

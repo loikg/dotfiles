@@ -1,0 +1,10 @@
+[Unit]
+Description=Automount nas share using SMB
+ConditionPathExists=/mnt/nas/public
+
+[Automount]
+Where=/mnt/nas/public
+TimeoutIdleSec=10
+
+[Install]
+WantedBy=multi-user.target

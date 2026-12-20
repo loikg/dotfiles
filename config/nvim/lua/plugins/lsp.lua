@@ -14,8 +14,8 @@ return {
         'saghen/blink.cmp',
         version = '1.*',
         dependencies = {
-            'Kaiser-Yang/blink-cmp-avante',
-            'giuxtaposition/blink-cmp-copilot',
+            -- 'Kaiser-Yang/blink-cmp-avante',
+            -- 'giuxtaposition/blink-cmp-copilot',
         },
         ---@module 'blink.cmp'
         ---@type blink.cmp.Config
@@ -57,21 +57,21 @@ return {
                         -- make lazydev completions top priority (see `:h blink.cmp`)
                         score_offset = 100,
                     },
-                    avante = {
-                        enabled = false,
-                        module = 'blink-cmp-avante',
-                        name = 'Avante',
-                        opts = {
-                            -- options for blink-cmp-avante
-                        }
-                    },
-                    copilot = {
-                        enabled = false,
-                        name = "copilot",
-                        module = "blink-cmp-copilot",
-                        score_offset = 100,
-                        async = true,
-                    },
+                    -- avante = {
+                    --     enabled = false,
+                    --     module = 'blink-cmp-avante',
+                    --     name = 'Avante',
+                    --     opts = {
+                    --         -- options for blink-cmp-avante
+                    --     }
+                    -- },
+                    -- copilot = {
+                    --     enabled = false,
+                    --     name = "copilot",
+                    --     module = "blink-cmp-copilot",
+                    --     score_offset = 100,
+                    --     async = true,
+                    -- },
                 },
             },
 

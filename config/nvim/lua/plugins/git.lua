@@ -2,7 +2,7 @@ return {
     { 'tpope/vim-fugitive' },
     {
         'lewis6991/gitsigns.nvim',
-        tag = 'v0.7',
+        tag = 'v2.1.0',
         config = function()
             require('gitsigns').setup({
                 signs = {

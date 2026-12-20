@@ -14,10 +14,11 @@ installOnLinux() {
 	stowDotConfigPackage "git"
     stow starship
     stow zsh
-    stow wezterm
+    # stow wezterm
     stow ghostty
     stow kitty
     stow sqlite
+    stow systemd
 }
 
 installOnMacos() {
